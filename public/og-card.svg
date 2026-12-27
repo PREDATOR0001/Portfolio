@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#090D18"/>
+  <circle cx="220" cy="140" r="240" fill="#765BFF" fill-opacity="0.22"/>
+  <circle cx="980" cy="480" r="260" fill="#24D6B1" fill-opacity="0.18"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="#151D30" fill-opacity="0.85" stroke="#F5F7FF" stroke-opacity="0.12"/>
+  <rect x="120" y="128" width="68" height="68" rx="18" fill="url(#agGrad)"/>
+  <text x="154" y="172" text-anchor="middle" fill="#F5F7FF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">AG</text>
+  <text x="120" y="275" fill="#24D6B1" font-family="monospace" font-size="20" letter-spacing="3">FULL STACK DEVELOPER · SOFTWARE DEVELOPER</text>
+  <text x="120" y="346" fill="#F5F7FF" font-family="system-ui, sans-serif" font-size="56" font-weight="700">Aditya Kumar Gupta</text>
+  <text x="120" y="408" fill="#A3ADC2" font-family="system-ui, sans-serif" font-size="26">Building Intelligent Products, SaaS Platforms &amp; Digital Experiences.</text>
+  <rect x="120" y="458" width="150" height="40" rx="10" fill="#765BFF" fill-opacity="0.2" stroke="#765BFF" stroke-opacity="0.4"/>
+  <text x="195" y="484" text-anchor="middle" fill="#F5F7FF" font-family="monospace" font-size="16">React &amp; TS</text>
+  <rect x="286" y="458" width="160" height="40" rx="10" fill="#24D6B1" fill-opacity="0.16" stroke="#24D6B1" stroke-opacity="0.4"/>
+  <text x="366" y="484" text-anchor="middle" fill="#F5F7FF" font-family="monospace" font-size="16">Node &amp; PG</text>
+  <rect x="462" y="458" width="170" height="40" rx="10" fill="#765BFF" fill-opacity="0.2" stroke="#765BFF" stroke-opacity="0.4"/>
+  <text x="547" y="484" text-anchor="middle" fill="#F5F7FF" font-family="monospace" font-size="16">Gemini GenAI</text>
+  <defs>
+    <linearGradient id="agGrad" x1="120" y1="128" x2="188" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#765BFF"/>
+      <stop offset="1" stop-color="#24D6B1"/>
+    </linearGradient>
+  </defs>
+</svg>
