@@ -91,7 +91,7 @@ See `.env.example` for supported keys:
 | `VITE_GITHUB_URL` | GitHub profile URL override | Defaults to `https://github.com/PREDATOR0001` |
 | `VITE_LINKEDIN_URL` | LinkedIn profile URL override | Defaults to `https://www.linkedin.com/in/aditya-kumar--gupta/` |
 
-- **Vercel Web Analytics:** Disabled
+- **Vercel Web Analytics:** Enabled (`@vercel/analytics/react` mounted in `src/main.tsx`)
 - **Log Drains / Error Monitoring:** None configured
 - **Runtime Errors:** `0`
 
@@ -112,5 +112,5 @@ See `.env.example` for supported keys:
 ## 10. Optional Future Upgrades
 - [ ] Rename `my-portfolio-spcae-007.vercel.app` (if `spcae` was unintentional) or connect a custom domain, then update URLs in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and this doc
 - [x] Configure `VITE_WEB3FORMS_ACCESS_KEY` on Vercel for live contact form delivery
-- [ ] Enable Vercel Web Analytics or set `VITE_UMAMI_WEBSITE_ID`
+- [x] Enable Vercel Web Analytics (`@vercel/analytics/react`)
 - [ ] Add a backend/database (e.g., Vercel Functions + Neon Postgres) only if dynamic CMS or inquiry storage is needed
