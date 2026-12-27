@@ -465,7 +465,7 @@ export const portfolioData = {
       title: 'Reclaim Hub',
       subtitle: 'Lost-and-Found Discovery Platform',
       category: 'Systems & Platforms',
-      status: 'In Development',
+      status: 'Live',
       year: '2026',
       role: 'Full Stack Systems Architect',
       summary:
@@ -483,7 +483,7 @@ export const portfolioData = {
         { stage: 'Backend / API', items: ['Express 5', '@workspace/api-server', 'OpenAPI 3.1'] },
         { stage: 'Auth & Integrations', items: ['Orval Codegen', 'Zod v4 (@workspace/api-zod)'] },
         { stage: 'Database', items: ['PostgreSQL', 'Drizzle ORM', '@workspace/db'] },
-        { stage: 'Deployment', items: ['pnpm Workspaces', 'esbuild CJS'] },
+        { stage: 'Deployment', items: ['Vercel', 'pnpm Workspaces', 'esbuild CJS'] },
       ],
       keyFeatures: [
         'OpenAPI 3.1 single-source-of-truth generating `@workspace/api-client-react` hooks and `@workspace/api-zod` schemas.',
@@ -501,6 +501,7 @@ export const portfolioData = {
         'Configured `tsconfig.base.json` with `composite: true` and `emitDeclarationOnly` so root `tsc --build` orders builds deterministically.',
       ],
       results: [
+        'Live on Vercel (reclaim-hub-xi.vercel.app) delivering privacy-first lost-and-found discovery.',
         'Eliminated manual client/server API drift through automated OpenAPI-to-React-Query & Zod codegen.',
       ],
       metrics: [
@@ -519,6 +520,7 @@ export const portfolioData = {
         'React Query',
         'pnpm Workspaces',
       ],
+      liveUrl: 'https://reclaim-hub-xi.vercel.app/',
       previewImage: '/projects/reclaim-hub.jpg',
       previewAlt: 'Reclaim Hub privacy-first lost and found platform landing page with item discovery and handover OTP verification',
       accentColor: '#f59e0b',
