@@ -50,6 +50,7 @@ Last updated: 2026-12-27
 ### Key Production Deployments
 | Deployment ID | Commit | State | Notes |
 |---|---|---|---|
+| `dpl_E4FSThFQHhkzFhowZ3tUU8LxS29S` | `3ebb71f` | `READY` | Live redeploy with `VITE_WEB3FORMS_ACCESS_KEY` active — [Inspector](https://vercel.com/aditya-aa84/portfolio/E4FSThFQHhkzFhowZ3tUU8LxS29S) |
 | `dpl_FUFm1fjwG9AN4KVAXbu2VKYG6Ynr` | `81095b2` | `READY` | Primary domain SEO/OG URLs update — [Inspector](https://vercel.com/aditya-aa84/portfolio/FUFm1fjwG9AN4KVAXbu2VKYG6Ynr) |
 | `dpl_7usQtLHmbB117YFa9z36EsVaXLij` | `5b307f7` | `READY` | SPA rewrite fix (`/(.*)` → `/index.html`) — [Inspector](https://vercel.com/aditya-aa84/portfolio/7usQtLHmbB117YFa9z36EsVaXLij) |
 | `dpl_4vtmhntMn76yChkjwfQuP4aDRWpo` | `f13f41c` | `READY` | Initial production deployment — [Inspector](https://vercel.com/aditya-aa84/portfolio/4vtmhntMn76yChkjwfQuP4aDRWpo) |
@@ -78,11 +79,11 @@ Configured to point to `https://my-portfolio-spcae-007.vercel.app`:
 - **Secrets in Repository:** None committed
 
 ## 8. Environment Variables & Optional Integrations
-None are currently configured in Vercel. See `.env.example` for supported keys:
+See `.env.example` for supported keys:
 
 | Variable | Purpose | Current State |
 |---|---|---|
-| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms public access key for contact form delivery (`https://api.web3forms.com/submit`) | Not set (awaiting key; `mailto:` fallback active) |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms public access key for contact form delivery (`https://api.web3forms.com/submit`) | **Configured** (`Config` / `plain`, Production & Preview) |
 | `VITE_CONTACT_ENDPOINT` | Custom contact form endpoint (e.g., Formspree, or overrides Web3Forms URL) | Not set |
 | `VITE_UMAMI_WEBSITE_ID` | Umami Cloud analytics website ID | Not set (disabled) |
 | `VITE_UMAMI_SCRIPT_URL` | Custom Umami script URL | Defaults to `https://cloud.umami.is/script.js` |
@@ -110,6 +111,6 @@ None are currently configured in Vercel. See `.env.example` for supported keys:
 
 ## 10. Optional Future Upgrades
 - [ ] Rename `my-portfolio-spcae-007.vercel.app` (if `spcae` was unintentional) or connect a custom domain, then update URLs in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and this doc
-- [ ] Configure `VITE_CONTACT_ENDPOINT` (Formspree/Web3Forms) or add a Vercel Function (`api/contact.ts` with Resend)
+- [x] Configure `VITE_WEB3FORMS_ACCESS_KEY` on Vercel for live contact form delivery
 - [ ] Enable Vercel Web Analytics or set `VITE_UMAMI_WEBSITE_ID`
 - [ ] Add a backend/database (e.g., Vercel Functions + Neon Postgres) only if dynamic CMS or inquiry storage is needed
