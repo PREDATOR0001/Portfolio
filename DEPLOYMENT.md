@@ -82,7 +82,8 @@ None are currently configured in Vercel. See `.env.example` for supported keys:
 
 | Variable | Purpose | Current State |
 |---|---|---|
-| `VITE_CONTACT_ENDPOINT` | Formspree / Web3Forms endpoint for contact form delivery | Not set (`mailto:` + copy-email fallback active) |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms public access key for contact form delivery (`https://api.web3forms.com/submit`) | Not set (awaiting key; `mailto:` fallback active) |
+| `VITE_CONTACT_ENDPOINT` | Custom contact form endpoint (e.g., Formspree, or overrides Web3Forms URL) | Not set |
 | `VITE_UMAMI_WEBSITE_ID` | Umami Cloud analytics website ID | Not set (disabled) |
 | `VITE_UMAMI_SCRIPT_URL` | Custom Umami script URL | Defaults to `https://cloud.umami.is/script.js` |
 | `VITE_SITE_URL` | Production URL override | Optional / not set |

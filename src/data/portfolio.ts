@@ -175,6 +175,7 @@ export const portfolioData = {
     ianaTimezone: 'Asia/Kolkata',
     availabilityStatus: 'open-to-opportunities' as AvailabilityStatus,
     email: 'adityakrgupta.work@gmail.com',
+    web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '',
     contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
     socials: {
       github: import.meta.env.VITE_GITHUB_URL || 'https://github.com/PREDATOR0001',

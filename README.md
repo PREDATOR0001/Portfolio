@@ -26,7 +26,8 @@ npm run preview
 
 ## Environment Variables (Optional)
 Copy `.env.example` to `.env.local` if you want to enable optional integrations:
-- `VITE_CONTACT_ENDPOINT` — Formspree or Web3Forms endpoint (otherwise the contact form uses the built-in `mailto:` fallback)
+- `VITE_WEB3FORMS_ACCESS_KEY` — Web3Forms public access key (sends contact form submissions straight to your email; otherwise uses the built-in `mailto:` fallback)
+- `VITE_CONTACT_ENDPOINT` — Optional custom contact endpoint (e.g., Formspree) or Web3Forms API URL override
 - `VITE_UMAMI_WEBSITE_ID` — Umami Cloud analytics website ID
 - `VITE_UMAMI_SCRIPT_URL` — Custom Umami script URL
 - `VITE_SITE_URL`, `VITE_GITHUB_URL`, `VITE_LINKEDIN_URL` — Optional URL overrides

@@ -85,7 +85,13 @@ export const Contact: React.FC = () => {
     }
 
     // Never simulate a fake success if no delivery endpoint is configured
-    if (!profile.contactEndpoint) {
+    const web3formsKey = profile.web3formsAccessKey.trim();
+    const isWeb3Forms = Boolean(web3formsKey);
+    const endpoint = isWeb3Forms
+      ? profile.contactEndpoint || 'https://api.web3forms.com/submit'
+      : profile.contactEndpoint;
+
+    if (!endpoint) {
       setStatus('unconfigured');
       pushToast({
         variant: 'info',
@@ -97,31 +103,53 @@ export const Contact: React.FC = () => {
 
     setStatus('submitting');
     try {
-      const response = await fetch(profile.contactEndpoint, {
+      const payload = isWeb3Forms
+        ? {
+            access_key: web3formsKey,
+            name: formState.name.trim(),
+            email: formState.email.trim(),
+            replyto: formState.email.trim(),
+            from_name: 'Portfolio Contact Form',
+            subject:
+              formState.subject.trim() ||
+              `Portfolio Inquiry from ${formState.name.trim()}`,
+            message: formState.message.trim(),
+            botcheck: Boolean(formState.botcheck.trim()),
+          }
+        : {
+            name: formState.name.trim(),
+            email: formState.email.trim(),
+            subject: formState.subject.trim() || 'Portfolio Contact Inquiry',
+            message: formState.message.trim(),
+          };
+
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: formState.name.trim(),
-          email: formState.email.trim(),
-          subject: formState.subject.trim() || 'Portfolio Contact Inquiry',
-          message: formState.message.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error(`Delivery service returned status ${response.status}`);
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || (isWeb3Forms && result?.success !== true)) {
+        throw new Error(
+          result?.message || `Delivery service returned status ${response.status}`
+        );
       }
 
       setStatus('sent');
-      trackEvent('contact_submit', { method: 'form' });
+      trackEvent('contact_submit', { method: isWeb3Forms ? 'web3forms' : 'form' });
       setFormState({ name: '', email: '', subject: '', message: '', botcheck: '' });
       pushToast({
         variant: 'success',
         title: 'Message Delivered',
-        description: 'Your message was accepted by the delivery service.',
+        description: 'Your message was sent directly to my inbox.',
       });
     } catch (err) {
       setStatus('idle');
@@ -391,8 +419,10 @@ export const Contact: React.FC = () => {
                           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                           <span>
                             Direct web form submission requires configuring{' '}
-                            <code className="font-mono font-semibold">VITE_CONTACT_ENDPOINT</code>{' '}
-                            (e.g., Formspree or Web3Forms). Your message was not submitted automatically—click below to open it in your email app with all details pre-filled.
+                            <code className="font-mono font-semibold">VITE_WEB3FORMS_ACCESS_KEY</code>{' '}
+                            (or{' '}
+                            <code className="font-mono font-semibold">VITE_CONTACT_ENDPOINT</code>
+                            ). Your message was not submitted automatically—click below to open it in your email app with all details pre-filled.
                           </span>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -418,7 +448,7 @@ export const Contact: React.FC = () => {
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                       <span className="font-mono text-[11px] text-slate-500 dark:text-[#A3ADC2]">
-                        {profile.contactEndpoint
+                        {profile.web3formsAccessKey.trim() || profile.contactEndpoint.trim()
                           ? 'Protected submission endpoint active'
                           : `Direct email: ${profile.email}`}
                       </span>
