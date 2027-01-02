@@ -466,6 +466,7 @@ export const portfolioData = {
       subtitle: 'Lost-and-Found Discovery Platform',
       category: 'Systems & Platforms',
       status: 'Live',
+      featured: true,
       year: '2026',
       role: 'Full Stack Systems Architect',
       summary:
@@ -533,6 +534,7 @@ export const portfolioData = {
       subtitle: 'Digital Queue Management Platform',
       category: 'Full-Stack',
       status: 'Live',
+      featured: true,
       year: 'Mar 2026 – Apr 2026',
       role: 'Full Stack Developer',
       summary:
@@ -586,7 +588,8 @@ export const portfolioData = {
       title: 'AssetVault',
       subtitle: 'Asset Management & Tracking Platform',
       category: 'Systems & Platforms',
-      status: 'In Development',
+      status: 'Live',
+      featured: true,
       year: '2026',
       role: 'Full Stack Developer',
       summary:
@@ -603,6 +606,7 @@ export const portfolioData = {
         { stage: 'Frontend', items: ['React', 'TypeScript', 'Tailwind CSS'] },
         { stage: 'Backend / API', items: ['Node.js', 'REST APIs'] },
         { stage: 'Database', items: ['PostgreSQL'] },
+        { stage: 'Deployment', items: ['Vercel'] },
       ],
       keyFeatures: [
         'Centralized asset catalog and ownership tracking.',
@@ -619,16 +623,17 @@ export const portfolioData = {
         'Case study documentation is structured for ongoing implementation updates and screenshot uploads.',
       ],
       results: [
-        'Part of the core software product portfolio; live deployment details pending publication.',
+        'Live on Vercel at asset-vault-007.vercel.app providing centralized asset management, tracking, and lifecycle visibility.',
       ],
       metrics: [
         { label: 'Category', value: 'Asset Ops' },
-        { label: 'Focus', value: 'Lifecycle' },
-        { label: 'Status', value: 'In Portfolio' },
+        { label: 'Database', value: 'PostgreSQL' },
+        { label: 'Hosting', value: 'Vercel' },
       ],
       tech: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
-      previewImage: '/projects/asset-vault.png',
-      previewAlt: 'AssetVault finance workspace dashboard showing lending overview, disbursement and recovery chart, and upcoming due dates',
+      liveUrl: 'https://asset-vault-007.vercel.app',
+      previewImage: '/projects/asset-vault.jpg',
+      previewAlt: 'AssetVault personal asset and private lending management landing page featuring interactive vault preview and ledger highlights',
       accentColor: '#38bdf8',
       mockupVariant: 'asset-vault',
     },

@@ -136,7 +136,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
           </motion.div>
 
           {/* Visual Showcase */}
-          <div className="mt-8 h-64 sm:h-[26rem]">
+          <div className="mt-8 aspect-[16/10] w-full overflow-hidden rounded-xl sm:aspect-[16/9]">
             <ProjectMockup
               variant={project.mockupVariant}
               accentColor={project.accentColor}

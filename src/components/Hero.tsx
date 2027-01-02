@@ -44,9 +44,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
       <AnimatedGradient />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {/* Identity & Availability */}
             {availability && (
               <motion.div
@@ -149,10 +149,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <a
                 href={`mailto:${profile.email}`}
                 onClick={() => trackEvent('email_click', { location: 'hero' })}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 font-mono text-xs text-slate-700 transition hover:border-[#765BFF]/50 hover:text-[#765BFF] dark:border-white/10 dark:bg-[#151D30]/80 dark:text-[#A3ADC2] dark:hover:text-[#F5F7FF]"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 font-mono text-[11px] text-slate-700 transition hover:border-[#765BFF]/50 hover:text-[#765BFF] sm:text-xs dark:border-white/10 dark:bg-[#151D30]/80 dark:text-[#A3ADC2] dark:hover:text-[#F5F7FF]"
               >
-                <Mail className="h-3.5 w-3.5 text-[#765BFF] dark:text-[#24D6B1]" />
-                {profile.email}
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#765BFF] dark:text-[#24D6B1]" />
+                <span className="truncate">{profile.email}</span>
               </a>
               {profile.socials.github && (
                 <a
@@ -186,11 +186,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             initial={{ opacity: 0, x: 24, scale: 0.96 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative pb-7 lg:col-span-5"
+            className="relative min-w-0 sm:pb-7 lg:col-span-5"
           >
             <TiltCard
               spotlightColor="rgba(118, 91, 255, 0.22)"
-              className="p-5 pb-12 shadow-2xl shadow-slate-900/10 sm:p-6 sm:pb-14 dark:shadow-black/50"
+              className="p-4 shadow-2xl shadow-slate-900/10 sm:p-6 sm:pb-14 dark:shadow-black/50"
             >
               <div className="mb-4 flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-white/10">
                 <div className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 </span>
               </div>
 
-              <pre className="overflow-x-auto font-mono text-xs leading-6 text-slate-700 dark:text-[#A3ADC2]">
+              <pre className="max-w-full overflow-x-auto font-mono text-[11px] leading-6 text-slate-700 sm:text-xs dark:text-[#A3ADC2]">
                 <code>
                   <span className="text-[#765BFF] dark:text-[#a896ff]">export const</span>{' '}
                   <span className="text-sky-600 dark:text-[#24D6B1]">engineer</span>{' '}

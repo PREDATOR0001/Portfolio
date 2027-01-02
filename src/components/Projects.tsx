@@ -74,56 +74,37 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenCaseStudy }) => {
           </div>
         </div>
 
-        {/* Bento Grid */}
-        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        {/* Single-Column Project Showcase */}
+        <motion.div layout className="grid grid-cols-1 gap-6">
           <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, index) => {
-              const isFeatured = Boolean(project.featured);
-              return (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, delay: index * 0.04 }}
-                  className={
-                    isFeatured || visibleProjects.length === 1
-                      ? 'md:col-span-2 lg:col-span-6'
-                      : 'lg:col-span-3'
-                  }
+            {visibleProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.35, delay: index * 0.04 }}
+              >
+                <TiltCard
+                  spotlightColor={`${project.accentColor}28`}
+                  className="h-full cursor-pointer p-4 sm:p-6 lg:p-7"
+                  onClick={() => onOpenCaseStudy(project.slug)}
                 >
-                  <TiltCard
-                    spotlightColor={`${project.accentColor}28`}
-                    className="h-full cursor-pointer p-5 sm:p-7"
-                    onClick={() => onOpenCaseStudy(project.slug)}
-                  >
-                    <div
-                      className={`grid h-full gap-6 ${
-                        isFeatured ? 'items-center lg:grid-cols-12' : 'grid-cols-1'
-                      }`}
-                    >
-                      {/* Visual Preview */}
-                      <div
-                        className={`${
-                          isFeatured ? 'h-60 sm:h-68 lg:col-span-5' : 'h-48 sm:h-52'
-                        }`}
-                      >
-                        <ProjectMockup
-                          variant={project.mockupVariant}
-                          accentColor={project.accentColor}
-                          imageSrc={project.previewImage}
-                          imageAlt={project.previewAlt}
-                          liveUrl={project.liveUrl}
-                        />
-                      </div>
+                  <div className="grid h-full min-w-0 items-center gap-5 sm:gap-6 lg:grid-cols-12">
+                    {/* Visual Preview */}
+                    <div className="aspect-[16/10] w-full min-w-0 lg:col-span-5">
+                      <ProjectMockup
+                        variant={project.mockupVariant}
+                        accentColor={project.accentColor}
+                        imageSrc={project.previewImage}
+                        imageAlt={project.previewAlt}
+                        liveUrl={project.liveUrl}
+                      />
+                    </div>
 
-                      {/* Details */}
-                      <div
-                        className={`flex flex-col justify-between ${
-                          isFeatured ? 'lg:col-span-7' : ''
-                        }`}
-                      >
+                    {/* Details */}
+                    <div className="flex min-w-0 flex-col justify-between lg:col-span-7">
                         <div>
                           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
@@ -169,10 +150,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenCaseStudy }) => {
                           </p>
 
                           {/* Mini Architecture Strip */}
-                          <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5 dark:border-white/10 dark:bg-white/[0.03]">
+                          <div className="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5 min-[380px]:grid-cols-3 dark:border-white/10 dark:bg-white/[0.03]">
                             {project.metrics.map((m) => (
                               <div key={m.label} className="min-w-0">
-                                <div className="font-display text-[12px] leading-tight font-bold text-slate-900 sm:text-[13px] dark:text-[#F5F7FF]">
+                                <div className="break-words font-display text-[12px] leading-tight font-bold text-slate-900 sm:text-[13px] dark:text-[#F5F7FF]">
                                   {m.value}
                                 </div>
                                 <div className="mt-0.5 font-mono text-[10px] text-slate-500 dark:text-[#A3ADC2]">
@@ -184,7 +165,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenCaseStudy }) => {
                         </div>
 
                         {/* Tech Stack & CTAs */}
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10">
+                        <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-4 sm:flex-row sm:flex-wrap sm:items-center dark:border-white/10">
                           <div className="flex flex-wrap gap-1.5">
                             {project.tech.slice(0, 4).map((t) => (
                               <span
@@ -202,7 +183,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenCaseStudy }) => {
                           </div>
 
                           <div
-                            className="flex items-center gap-2"
+                            className="flex flex-wrap items-center gap-2"
                             onClick={(e) => e.stopPropagation()}
                           >
                             {project.repoUrl && (
@@ -247,8 +228,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenCaseStudy }) => {
                     </div>
                   </TiltCard>
                 </motion.div>
-              );
-            })}
+            ))}
           </AnimatePresence>
         </motion.div>
       </div>

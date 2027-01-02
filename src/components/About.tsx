@@ -56,7 +56,7 @@ export const About: React.FC = () => {
         </RevealOnScroll>
 
         <div className="grid gap-5 lg:grid-cols-12">
-          <RevealOnScroll className="lg:col-span-7">
+          <RevealOnScroll className="min-w-0 lg:col-span-7">
             <TiltCard className="flex h-full flex-col justify-between p-6 sm:p-8">
               <div>
                 <div className="mb-4 inline-flex items-center gap-2 rounded-lg bg-[#765BFF]/10 px-3 py-1 font-mono text-xs text-[#765BFF] dark:text-[#a896ff]">
@@ -89,11 +89,11 @@ export const About: React.FC = () => {
             </TiltCard>
           </RevealOnScroll>
 
-          <div className="flex flex-col gap-5 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-5">
             <RevealOnScroll delay={0.08}>
-              <TiltCard spotlightColor="rgba(36, 214, 177, 0.16)" className="p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
+              <TiltCard spotlightColor="rgba(36, 214, 177, 0.16)" className="p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap">
+                  <div className="min-w-0">
                     <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[#A3ADC2]">
                       <MapPin className="h-3.5 w-3.5 text-[#24D6B1]" />
                       LOCATION &amp; TIMEZONE

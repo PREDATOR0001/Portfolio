@@ -184,8 +184,8 @@ export const Contact: React.FC = () => {
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left Direct Channels */}
-          <RevealOnScroll className="flex flex-col gap-5 lg:col-span-5">
-            <TiltCard className="flex h-full flex-col justify-between p-6 sm:p-8">
+          <RevealOnScroll className="flex min-w-0 flex-col gap-5 lg:col-span-5">
+            <TiltCard className="flex h-full flex-col justify-between p-5 sm:p-8">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#765BFF]/25 bg-[#765BFF]/10 px-3 py-1 font-mono text-xs text-[#765BFF] dark:text-[#24D6B1]">
                   <Sparkles className="h-3.5 w-3.5" />
@@ -202,15 +202,15 @@ export const Contact: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleCopyEmail(profile.email)}
-                  className="mt-5 flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-left transition hover:border-[#765BFF] dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-[#24D6B1]/60"
+                  className="mt-5 flex w-full min-w-0 items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-left transition hover:border-[#765BFF] sm:px-4 sm:py-3.5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-[#24D6B1]/60"
                 >
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#765BFF] dark:text-[#24D6B1]" />
-                    <span className="font-mono text-sm font-medium text-slate-800 dark:text-[#F5F7FF]">
+                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                    <Mail className="h-4 w-4 shrink-0 text-[#765BFF] dark:text-[#24D6B1]" />
+                    <span className="truncate font-mono text-xs font-medium text-slate-800 sm:text-sm dark:text-[#F5F7FF]">
                       {profile.email}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 shadow-sm dark:bg-white/10 dark:text-[#F5F7FF]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 shadow-sm dark:bg-white/10 dark:text-[#F5F7FF]">
                     {copiedEmail ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-[#24D6B1]" />
@@ -267,8 +267,8 @@ export const Contact: React.FC = () => {
           </RevealOnScroll>
 
           {/* Right Form Card */}
-          <RevealOnScroll delay={0.1} className="lg:col-span-7">
-            <TiltCard tilt={false} className="p-6 sm:p-8">
+          <RevealOnScroll delay={0.1} className="min-w-0 lg:col-span-7">
+            <TiltCard tilt={false} className="p-5 sm:p-8">
               <AnimatePresence mode="wait">
                 {status === 'sent' ? (
                   <motion.div
